@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RendaSimples — Suporte e Política de Privacidade</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #4f46e5, #2563eb);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .nav {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .nav a:hover { color: var(--primary); }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #4f46e5, #2563eb);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px 24px;
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      opacity: 0.92;
+      max-width: 600px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .card h2 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 18px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .card p, .card li {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .card ul {
+      padding-left: 20px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .support-box {
+      margin-top: 14px;
+      background: var(--primary-soft);
+      border: 1px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .support-email {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      word-break: break-all;
+    }
+
+    .btn-mail {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    .btn-mail:hover { background: var(--primary-dark); }
+
+    .badge-privacy {
+      display: inline-block;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #a7f3d0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .faq-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .faq-q { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 22px 18px; }
+      .hero h1 { font-size: 21px; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"/>
+          </svg>
+        </div>
+        <span class="brand-name">RendaSimples</span>
+      </a>
+      <nav class="nav">
+        <a href="#suporte">Suporte</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="#privacidade">Privacidade</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <h1>Suporte e Política de Privacidade</h1>
+      <p>A RendaSimples ajuda senhorios e gestores de quartos a calcular rendas, contas mensais e dias de visita de forma simples, rápida e 100% privada no seu dispositivo.</p>
+    </section>
+
+    <!-- SUPORTE -->
+    <section id="suporte" class="card">
+      <h2>Suporte ao Utilizador</h2>
+      <p>Precisas de ajuda com a aplicação, encontraste algum problema ou tens uma sugestão de melhoria? Envia-nos um email e responderemos com a maior brevidade possível (normalmente em até 48 horas úteis).</p>
+
+      <div class="support-box">
+        <div>
+          <div style="font-size:12px; color:#475569; font-weight:600;">Email de Suporte</div>
+          <div class="support-email">rendasimplesapp@gmail.com</div>
+        </div>
+        <a href="mailto:rendasimplesapp@gmail.com?subject=Suporte%20RendaSimples" class="btn-mail">Enviar Email</a>
+      </div>
+    </section>
+
+    <!-- PERGUNTAS FREQUENTES -->
+    <section id="faq" class="card">
+      <h2>Perguntas Frequentes</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">Onde ficam guardados os meus dados?</div>
+        <p>Todos os dados (casas, nomes dos inquilinos, rendas, faturas e histórico) ficam guardados exclusivamente na memória local do teu dispositivo. Nada é enviado para servidores externos.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Como posso fazer uma cópia de segurança se trocar de iPhone?</div>
+        <p>Abre o botão <strong>Regras</strong> no canto superior direito da aplicação e toca em <strong>Exportar Backup</strong>. Guarda o ficheiro <code>.json</code> no iCloud Drive ou nos Ficheiros. No novo telemóvel, basta usar <strong>Importar Backup</strong>.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Como funciona a divisão das contas com visitas?</div>
+        <p>As faturas de luz, água e contas opcionais são divididas proporcionalmente pelo total de dias-pessoa (dias base do mês + dias de visita de cada inquilino). Nas <strong>Regras</strong> podes ainda definir quantos dias de visita são gratuitos na renda.</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">A mensagem de grupo para WhatsApp mostra o valor das rendas?</div>
+        <p>Não. A opção <strong>Grupo (Só Contas)</strong> inclui apenas os valores das faturas comuns e os dias de visita, mantendo a renda de cada quarto privada. Os valores totais são enviados apenas nas mensagens individuais.</p>
+      </div>
+    </section>
+
+    <!-- POLÍTICA DE PRIVACIDADE -->
+    <section id="privacidade" class="card">
+      <span class="badge-privacy">100% Privado • Sem Recolha de Dados</span>
+      <h2>Política de Privacidade</h2>
+      <p><strong>Última atualização:</strong> Dezembro de 2026</p>
+
+      <h3>1. Compromisso com a Privacidade</h3>
+      <p>A aplicação <strong>RendaSimples</strong> foi concebida com o princípio de privacidade por defeito. Não recolhemos, armazenamos, vendemos nem partilhamos quaisquer dados pessoais dos utilizadores ou dos seus inquilinos.</p>
+
+      <h3>2. Dados Armazenados no Dispositivo</h3>
+      <p>Toda a informação que introduzes na RendaSimples — incluindo nomes de casas, nomes e contactos de inquilinos, valores de rendas, faturas de água/luz, despesas e registos de pagamento — é guardada <strong>exclusivamente no armazenamento local do teu dispositivo</strong>.</p>
+      <ul>
+        <li>A aplicação funciona totalmente offline e não exige criação de conta ou início de sessão.</li>
+        <li>Não utilizamos sistemas de rastreamento, publicidade de terceiros nem ferramentas de análise comportamental.</li>
+        <li>Podes apagar todos os dados a qualquer momento em <strong>Regras → Repor tudo a zero</strong> ou desinstalando a aplicação do teu dispositivo.</li>
+      </ul>
+
+      <h3>3. Notificações Locais</h3>
+      <p>Se optares por ativar o lembrete mensal de cobrança de rendas, a RendaSimples agenda uma notificação local diretamente no sistema operativo do teu iPhone. Esta funcionalidade não envia dados para servidores externos e pode ser desativada a qualquer momento dentro da aplicação ou nas Definições do iOS.</p>
+
+      <h3>4. Partilha com Aplicações de Terceiros (WhatsApp e Ficheiros)</h3>
+      <p>Quando utilizas os botões de envio para WhatsApp, cópia de texto ou exportação de backups (JSON/CSV), a informação só sai da aplicação por tua iniciativa direta. A partir do momento em que envias uma mensagem pelo WhatsApp ou guardas um ficheiro, aplica-se a política de privacidade da respetiva plataforma ou serviço.</p>
+
+      <h3>5. Alterações a esta Política</h3>
+      <p>Caso futuras versões da RendaSimples introduzam funcionalidades opcionais na nuvem ou subscrições, esta Política de Privacidade será atualizada antecipadamente e disponibilizada nesta página.</p>
+
+      <h3>6. Contacto</h3>
+      <p>Se tiveres qualquer questão sobre esta Política de Privacidade ou sobre o tratamento de dados, contacta-nos através de <a href="mailto:rendasimplesapp@gmail.com" style="color:var(--primary); font-weight:600;">rendasimplesapp@gmail.com</a>.</p>
+    </section>
+
+    <footer class="footer">
+      © 2026 RendaSimples. Todos os direitos reservados.
+    </footer>
+
+  </main>
+</body>
+</html>
