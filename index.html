@@ -474,17 +474,24 @@
         </div>
 
         <!-- Cartão Política de Privacidade -->
-        <div id="privacidade" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm">
-          <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Privacidade</span>
-          <h3 class="text-xl font-extrabold mt-1">Política de Privacidade</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-            A <strong>RendaSimples</strong> foi desenhada com privacidade total por defeito:
-          </p>
-          <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-            <li>• <strong>Armazenamento 100% local:</strong> todas as casas, inquilinos, faturas, cauções e históricos ficam guardados exclusivamente na memória do teu dispositivo.</li>
-            <li>• <strong>Zero recolha de dados:</strong> não recolhemos, analisamos, vendemos nem enviamos dados pessoais para servidores externos ou terceiros.</li>
-            <li>• <strong>Controlo total:</strong> podes exportar os teus dados (JSON/CSV) ou repor tudo a zero a qualquer momento dentro da app.</li>
-          </ul>
+        <div id="privacidade" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Privacidade</span>
+            <h3 class="text-xl font-extrabold mt-1">Política de Privacidade</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              A <strong>RendaSimples</strong> foi desenhada com privacidade total por defeito:
+            </p>
+            <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              <li>• <strong>Armazenamento 100% local:</strong> todas as casas, inquilinos, faturas, cauções e históricos ficam guardados exclusivamente na memória do teu dispositivo.</li>
+              <li>• <strong>Zero recolha de dados:</strong> não recolhemos, analisamos, vendemos nem enviamos dados pessoais para servidores externos ou terceiros.</li>
+              <li>• <strong>Controlo total:</strong> podes exportar os teus dados (JSON/CSV) ou repor tudo a zero a qualquer momento dentro da app.</li>
+            </ul>
+          </div>
+          <div>
+            <button type="button" onclick="abrirModalPrivacidade()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400 hover:underline">
+              <span>Ler política de privacidade completa →</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -500,10 +507,55 @@
       <div class="flex flex-wrap items-center gap-5 font-semibold">
         <a href="#funcionalidades" class="hover:text-indigo-600 dark:hover:text-indigo-400">Funcionalidades</a>
         <a href="#suporte" class="hover:text-indigo-600 dark:hover:text-indigo-400">Suporte</a>
-        <a href="#privacidade" class="hover:text-indigo-600 dark:hover:text-indigo-400">Privacidade</a>
+        <a href="#privacidade" onclick="abrirModalPrivacidade(event)" class="hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer">Privacidade</a>
       </div>
     </div>
   </footer>
+
+  <!-- Modal Política de Privacidade Completa -->
+  <div id="modalPrivacidade" onclick="if(event.target===this) fecharModalPrivacidade()" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="tituloModalPrivacidade">
+    <div class="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Privacidade</span>
+          <h3 id="tituloModalPrivacidade" class="text-xl sm:text-2xl font-extrabold mt-0.5">Política de Privacidade — RendaSimples</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Última atualização: Dezembro de 2026</p>
+        </div>
+        <button type="button" onclick="fecharModalPrivacidade()" aria-label="Fechar política de privacidade" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center font-bold flex-shrink-0">✕</button>
+      </div>
+
+      <div class="space-y-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-1">1. Armazenamento 100% Local</h4>
+          <p>Todos os dados inseridos na aplicação <strong>RendaSimples</strong> (casas, quartos, nomes e contactos de inquilinos, rendas, faturas, cauções, adiantamentos, notas e histórico mensal) são guardados exclusivamente na memória local do teu dispositivo.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-1">2. Zero Recolha ou Partilha de Dados</h4>
+          <p>A RendaSimples não exige registo nem criação de conta, não contém anúncios, não usa rastreadores de publicidade e não recolhe, transmite ou partilha quaisquer dados pessoais com servidores externos ou terceiros.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-1">3. Integração com WhatsApp e Exportações</h4>
+          <p>Quando escolhes abrir uma mensagem no WhatsApp ou exportar cópias de segurança (JSON) e relatórios (CSV), a ação é iniciada manualmente por ti e os ficheiros ou textos são gerados diretamente no teu dispositivo.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-1">4. Notificações Locais</h4>
+          <p>Se ativares os lembretes mensais na aplicação, as notificações são agendadas apenas localmente no teu iPhone, sem recurso a servidores externos.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-1">5. Controlo Total e Eliminação</h4>
+          <p>Tens controlo total sobre a tua informação: podes editar, exportar ou apagar definitivamente todos os dados a qualquer momento na secção <strong>Regras → Repor tudo a zero</strong> ou desinstalando a aplicação.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-1">6. Contacto</h4>
+          <p>Para qualquer dúvida relacionada com privacidade ou suporte, podes contactar-nos através do email <a href="mailto:rendasimplesapp@gmail.com" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">rendasimplesapp@gmail.com</a>.</p>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+        <button type="button" onclick="fecharModalPrivacidade()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition-colors">Entendido</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast de confirmação -->
   <div id="toastLanding" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
@@ -779,6 +831,28 @@
         mostrarToastLanding('Email: ' + email);
       }
     }
+
+    // =========================================================================
+    // MODAL POLÍTICA DE PRIVACIDADE
+    // =========================================================================
+    function abrirModalPrivacidade(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      const modal = document.getElementById('modalPrivacidade');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function fecharModalPrivacidade() {
+      const modal = document.getElementById('modalPrivacidade');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') fecharModalPrivacidade();
+    });
 
     // =========================================================================
     // INICIALIZAÇÃO
