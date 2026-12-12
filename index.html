@@ -1,1 +1,793 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RendaSimples — Gestão de Quartos, Contas e Inquilinos no iPhone</title>
+  <meta name="description" content="Gere quartos, divide contas proporcionalmente com visitas, controla cauções, adiantamentos e duração da estadia, e envia resumos prontos no WhatsApp. 100% grátis e privado no iPhone.">
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased overflow-x-hidden transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
 
+  <!-- ======================================================================= -->
+  <!-- BARRA DE NAVEGAÇÃO FIXA                                                 -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 w-full bg-white/85 dark:bg-slate-950/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Marca -->
+      <a href="#topo" class="flex items-center gap-3 group min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/25 flex-shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <span class="block text-lg font-extrabold tracking-tight leading-none">RendaSimples</span>
+          <span class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">Gestão de Quartos • iOS</span>
+        </div>
+      </a>
+
+      <!-- Links Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300" aria-label="Navegação principal">
+        <a href="#funcionalidades" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Funcionalidades</a>
+        <a href="#simulador" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Simulador</a>
+        <a href="#comparacao" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Excel vs App</a>
+        <a href="#faq" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Dúvidas</a>
+        <a href="#suporte" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Suporte</a>
+      </nav>
+
+      <!-- Ações Direita -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+        <button
+          type="button"
+          id="btnTemaLanding"
+          onclick="alternarTemaLanding()"
+          aria-label="Alternar modo claro e noite"
+          class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-base hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shadow-sm">
+          <span id="iconeTemaLanding">☀️</span>
+        </button>
+        <a href="#descarregar" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-600/20 transition-all active:scale-95">
+          <span>Descarregar</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo" class="w-full">
+
+    <!-- ===================================================================== -->
+    <!-- HERO SECTION + MOCKUP INTERATIVO DO iPHONE (v1.8)                     -->
+    <!-- ===================================================================== -->
+    <section class="relative overflow-hidden">
+      <!-- Fundo decorativo suave -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[420px] rounded-full bg-gradient-to-r from-violet-500/15 via-indigo-500/15 to-emerald-500/15 blur-3xl"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Texto Hero -->
+        <div class="lg:col-span-7 flex flex-col items-start">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>100% Gratuita • Sem Registo • Privada no iPhone</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.06] text-slate-900 dark:text-white mb-5">
+            Rendas, quartos e contas em <span class="bg-gradient-to-r from-violet-600 via-indigo-600 to-sky-500 bg-clip-text text-transparent">30 segundos</span>.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed mb-7">
+            A app feita em Portugal para senhorios que arrendam ao quarto. Divide luz, água e internet com noites de convidados, gere cauções, adiantamentos e duração da estadia, e envia tudo pronto pelo WhatsApp.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto mb-7">
+            <a href="#descarregar" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-600/25 transition-all active:scale-95">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34"/>
+              </svg>
+              <span>Descarregar para iPhone</span>
+            </a>
+            <a href="#simulador" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700 text-slate-800 dark:text-slate-100 font-bold text-sm sm:text-base shadow-sm transition-all active:scale-95">
+              <span>Testar Cálculo ao Vivo →</span>
+            </a>
+          </div>
+
+          <!-- Selos de confiança -->
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">
+            <span class="inline-flex items-center gap-1.5">🔒 100% offline e privado</span>
+            <span class="inline-flex items-center gap-1.5">💬 Mensagens WhatsApp editáveis</span>
+            <span class="inline-flex items-center gap-1.5">📊 Exportação CSV &amp; Backups</span>
+          </div>
+        </div>
+
+        <!-- Mockup Interativo do iPhone -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full max-w-[350px] rounded-[44px] border-[9px] border-slate-900 dark:border-slate-700 bg-slate-100 dark:bg-slate-950 shadow-2xl shadow-slate-900/20 dark:shadow-black/60 overflow-hidden">
+            <!-- Dynamic Island -->
+            <div class="bg-white dark:bg-slate-900 pt-2.5 pb-1 flex justify-center">
+              <div class="w-24 h-5 rounded-full bg-slate-950"></div>
+            </div>
+
+            <!-- Cabeçalho da App no Mockup -->
+            <div class="px-4 py-2.5 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 text-white flex items-center justify-center text-xs font-extrabold">€</div>
+                <div>
+                  <div class="text-xs font-extrabold leading-tight">RendaSimples</div>
+                  <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Apartamento Centro</div>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300">Dez 2026</span>
+            </div>
+
+            <!-- Ecrã dinâmico -->
+            <div id="phoneScreen" class="p-3 space-y-2.5 min-h-[390px] bg-slate-100 dark:bg-slate-950"></div>
+
+            <!-- Barra de 4 Separadores (Dashboard / Mês / Inquilinos / WhatsApp) -->
+            <div class="grid grid-cols-4 bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 py-2 px-1">
+              <button type="button" id="ptab-dashboard" onclick="mudarTabMockup('dashboard')" class="flex flex-col items-center gap-0.5 py-1 rounded-lg text-[10px] font-bold transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                <span>Dashboard</span>
+              </button>
+              <button type="button" id="ptab-mes" onclick="mudarTabMockup('mes')" class="flex flex-col items-center gap-0.5 py-1 rounded-lg text-[10px] font-bold transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"/></svg>
+                <span>Mês</span>
+              </button>
+              <button type="button" id="ptab-inquilinos" onclick="mudarTabMockup('inquilinos')" class="flex flex-col items-center gap-0.5 py-1 rounded-lg text-[10px] font-bold transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                <span>Inquilinos</span>
+              </button>
+              <button type="button" id="ptab-whatsapp" onclick="mudarTabMockup('whatsapp')" class="flex flex-col items-center gap-0.5 py-1 rounded-lg text-[10px] font-bold transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                <span>WhatsApp</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="mt-3 text-xs font-semibold text-slate-500 dark:text-slate-400 text-center">
+            👆 Toca nos 4 separadores do iPhone para explorar a app real
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FUNCIONALIDADES (BENTO GRID — ALINHADO COM v1.8)                      -->
+    <!-- ===================================================================== -->
+    <section id="funcionalidades" class="py-16 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Funcionalidades</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">Tudo o que precisas, sem complicar</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm sm:text-base">
+            Desenhada para poupar tempo todos os meses e manter as contas claras com cada inquilino.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Card 1 -->
+          <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="text-lg font-extrabold">Contas Proporcionais &amp; Visitas</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Divide luz, água, gás, internet ou limpeza pelos dias exatos de estadia mais as noites de convidados — com extra opcional na renda após os dias gratuitos.
+            </p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-violet-50 dark:bg-violet-950/70 text-violet-600 dark:text-violet-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h3 class="text-lg font-extrabold">Fichas de Inquilinos &amp; Quartos</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Associa cada pessoa à casa e ao quarto, regista a duração da estadia (com alerta 30 dias antes da saída) e arquiva ex-inquilinos mantendo o histórico.
+            </p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3 class="text-lg font-extrabold">Cauções &amp; Adiantamentos</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Controla cauções pagas, regista descontos por estragos com saldo a devolver automático e abate meses adiantados diretamente na cobrança do mês.
+            </p>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-green-50 dark:bg-green-950/70 text-green-600 dark:text-green-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            </div>
+            <h3 class="text-lg font-extrabold">WhatsApp com 1 Toque</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Envia só as contas no grupo (mantendo as rendas privadas), o resumo individual discriminado ou um lembrete simpático — tudo editável antes de enviar.
+            </p>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <h3 class="text-lg font-extrabold">Dashboard de Lucro &amp; Lotação</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Acompanha o lucro acumulado do ano, rentabilidade, custos fixos do senhorio, taxa de ocupação de cada casa e evolução mensal deslizável.
+            </p>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <h3 class="text-lg font-extrabold">Privacidade Total &amp; Offline</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Sem conta, sem nuvem externa e sem anúncios. Tudo fica guardado apenas no teu iPhone, com cópias de segurança em JSON e relatórios em Excel (CSV).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SIMULADOR INTERATIVO DE CÁLCULO                                       -->
+    <!-- ===================================================================== -->
+    <section id="simulador" class="py-16 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Simulador ao Vivo</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">Experimenta a divisão proporcional</h2>
+          <p class="text-slate-600 dark:text-slate-400 mt-2 text-sm sm:text-base">
+            Arrasta os controlos para veres como a app calcula contas, noites de convidados e adiantamentos na hora.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <!-- Controlos -->
+          <div class="space-y-5">
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-2">
+                <span>Faturas do mês (Luz + Água + Net)</span>
+                <span id="simValFaturas" class="text-indigo-600 dark:text-indigo-400">150 €</span>
+              </div>
+              <input type="range" id="simFaturas" min="40" max="400" step="5" value="150" oninput="atualizarSimulador()" class="w-full accent-indigo-600 cursor-pointer">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-2">
+                <span>Inquilinos na casa</span>
+                <span id="simValInq" class="text-indigo-600 dark:text-indigo-400">3 pessoas</span>
+              </div>
+              <input type="range" id="simInq" min="2" max="6" step="1" value="3" oninput="atualizarSimulador()" class="w-full accent-indigo-600 cursor-pointer">
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm font-bold mb-2">
+                <span>Convidados a dormir (5 noites grátis)</span>
+                <span id="simValVisitas" class="text-amber-600 dark:text-amber-400">8 noites</span>
+              </div>
+              <input type="range" id="simVisitas" min="0" max="20" step="1" value="8" oninput="atualizarSimulador()" class="w-full accent-amber-500 cursor-pointer">
+            </div>
+
+            <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 cursor-pointer">
+              <div>
+                <div class="text-sm font-bold">⏩ Abater 1 mês de adiantamento</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Cobre a renda base deste mês (cobra só extra + contas).</div>
+              </div>
+              <input type="checkbox" id="simAdiantamento" onchange="atualizarSimulador()" class="w-5 h-5 accent-indigo-600 rounded cursor-pointer flex-shrink-0">
+            </label>
+
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Simulação para mês de 30 dias e quarto com renda mensal de 300,00 €.
+            </p>
+          </div>
+
+          <!-- Resultado -->
+          <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 p-6 flex flex-col justify-between gap-5">
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600 dark:text-slate-300">Renda base do quarto</span>
+                <strong id="simRendaVal">300,00 €</strong>
+              </div>
+              <div id="simAdiantRow" class="hidden flex items-center justify-between text-emerald-600 dark:text-emerald-400 font-semibold">
+                <span>⏩ Coberta pelo adiantamento</span>
+                <span>−300,00 €</span>
+              </div>
+              <div class="flex items-center justify-between text-amber-600 dark:text-amber-400 font-semibold">
+                <span id="simExtraLabel">Extra dormidas (+3 noites)</span>
+                <strong id="simExtraVal">30,00 €</strong>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-600 dark:text-slate-300">Quota proporcional de contas</span>
+                <strong id="simContasVal">58,16 €</strong>
+              </div>
+              <div class="pt-4 mt-2 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                <span id="simTotalLabel" class="font-extrabold text-base">Total a Pagar</span>
+                <span id="simTotalVal" class="font-black text-2xl sm:text-3xl text-indigo-600 dark:text-indigo-400">388,16 €</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-3.5 py-2.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
+              <span>✓</span>
+              <span>Resumo pronto para enviar no WhatsApp com 1 toque</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- COMPARAÇÃO: EXCEL VS RENDASIMPLES                                     -->
+    <!-- ===================================================================== -->
+    <section id="comparacao" class="py-16 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Antes vs. Depois</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">Adeus Excel no fim do mês</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-7 shadow-sm">
+            <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-4">
+              <span>✕ Método Tradicional</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2.5"><span class="text-rose-500 font-bold">•</span><span>Perder tempo todos os meses a fazer regras de três no Excel.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-rose-500 font-bold">•</span><span>Dúvidas sobre convidados a dormir e divisões de água e luz.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-rose-500 font-bold">•</span><span>Escrever mensagens à mão no WhatsApp com risco de engano.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-rose-500 font-bold">•</span><span>Esquecer cauções, meses adiantados ou datas de saída.</span></li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl bg-gradient-to-b from-indigo-50/90 to-white dark:from-indigo-950/50 dark:to-slate-900 border-2 border-indigo-200 dark:border-indigo-800 p-6 sm:p-7 shadow-sm">
+            <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-4">
+              <span>✓ Com a RendaSimples</span>
+            </div>
+            <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-200 font-medium">
+              <li class="flex items-start gap-2.5"><span class="text-emerald-500 font-extrabold">✓</span><span>Divisão proporcional automática em menos de 30 segundos.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-500 font-extrabold">✓</span><span>Noites grátis configuráveis + cálculo transparente do extra.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-500 font-extrabold">✓</span><span>Mensagem de grupo (sem revelar rendas) e individual editável.</span></li>
+              <li class="flex items-start gap-2.5"><span class="text-emerald-500 font-extrabold">✓</span><span>Fichas por quarto, cauções, adiantamentos, alertas e arquivo.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PERGUNTAS FREQUENTES (FAQ)                                            -->
+    <!-- ===================================================================== -->
+    <section id="faq" class="py-16 sm:py-20 border-t border-slate-200/70 dark:border-slate-800/70">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Dúvidas</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight mt-2">Perguntas Frequentes</h2>
+        </div>
+
+        <div class="space-y-3">
+          <details class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm" open>
+            <summary class="flex items-center justify-between gap-4 font-bold text-sm sm:text-base cursor-pointer list-none">
+              <span>A app é mesmo gratuita? Preciso de criar conta?</span>
+              <span class="text-indigo-600 dark:text-indigo-400 text-xl font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Sim, é 100% gratuita e sem anúncios. Não pedimos email, palavra-passe, NIF nem dados bancários — instalas no iPhone e começas logo a usar.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+            <summary class="flex items-center justify-between gap-4 font-bold text-sm sm:text-base cursor-pointer list-none">
+              <span>Como funcionam os adiantamentos de rendas?</span>
+              <span class="text-indigo-600 dark:text-indigo-400 text-xl font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Na ficha de cada inquilino podes indicar se pagou 1 a 6 meses adiantados. No mês em que quiseres usar um desses meses, basta tocar em <strong>Abater adiantamento</strong> e a app cobre a renda automaticamente, cobrando apenas as contas (ou extra de visitas) e refletindo tudo no WhatsApp e no Dashboard sem duplicar ganhos.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+            <summary class="flex items-center justify-between gap-4 font-bold text-sm sm:text-base cursor-pointer list-none">
+              <span>Como funciona a divisão quando há visitas a dormir ou entradas a meio do mês?</span>
+              <span class="text-indigo-600 dark:text-indigo-400 text-xl font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Ajustas os dias de estadia e os dias de visita de cada inquilino. As faturas da casa são divididas proporcionalmente pelo total de dias-pessoa, e podes escolher nas regras se queres cobrar diária extra na renda após um número de dias gratuitos.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm">
+            <summary class="flex items-center justify-between gap-4 font-bold text-sm sm:text-base cursor-pointer list-none">
+              <span>Posso fazer cópias de segurança ou exportar para Excel?</span>
+              <span class="text-indigo-600 dark:text-indigo-400 text-xl font-bold group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Sim! Podes exportar e importar um backup completo em formato JSON diretamente nas Regras (útil ao mudar de iPhone) e exportar o resumo anual em CSV para abrir no Excel ou Numbers.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- CTA FINAL                                                             -->
+    <!-- ===================================================================== -->
+    <section id="descarregar" class="py-12 sm:py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="rounded-[2rem] bg-gradient-to-br from-violet-600 via-indigo-600 to-blue-600 p-8 sm:p-12 text-center text-white shadow-xl shadow-indigo-600/25">
+          <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-3">Simplifica o dia de rendas</h2>
+          <p class="text-sm sm:text-base text-indigo-100 max-w-lg mx-auto mb-7">
+            Instala grátis no teu iPhone e organiza as tuas casas, quartos e contas em poucos minutos.
+          </p>
+          <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 font-extrabold text-sm sm:text-base shadow-lg transition-all active:scale-95">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1.01 2.96 1.07.08 2.16-.53 2.83-1.34"/>
+            </svg>
+            <span>Disponível na App Store</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SUPORTE & POLÍTICA DE PRIVACIDADE (URLS OFICIAIS APP STORE)           -->
+    <!-- ===================================================================== -->
+    <section id="suporte" class="py-14 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Cartão Suporte -->
+        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">Suporte</span>
+            <h3 class="text-xl font-extrabold mt-1">Precisas de ajuda ou tens uma sugestão?</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+              Se encontraste algum problema, queres sugerir uma nova funcionalidade ou tens dúvidas sobre a RendaSimples, fala diretamente connosco por email.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="mailto:rendasimplesapp@gmail.com?subject=Suporte%20RendaSimples" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition-colors">
+              ✉️ Enviar Email
+            </a>
+            <button type="button" onclick="copiarEmailSuporte()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-bold transition-colors">
+              📋 rendasimplesapp@gmail.com
+            </button>
+          </div>
+        </div>
+
+        <!-- Cartão Política de Privacidade -->
+        <div id="privacidade" class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Privacidade</span>
+          <h3 class="text-xl font-extrabold mt-1">Política de Privacidade</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+            A <strong>RendaSimples</strong> foi desenhada com privacidade total por defeito:
+          </p>
+          <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            <li>• <strong>Armazenamento 100% local:</strong> todas as casas, inquilinos, faturas, cauções e históricos ficam guardados exclusivamente na memória do teu dispositivo.</li>
+            <li>• <strong>Zero recolha de dados:</strong> não recolhemos, analisamos, vendemos nem enviamos dados pessoais para servidores externos ou terceiros.</li>
+            <li>• <strong>Controlo total:</strong> podes exportar os teus dados (JSON/CSV) ou repor tudo a zero a qualquer momento dentro da app.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <div>
+        <strong class="text-slate-800 dark:text-slate-200">RendaSimples</strong> — Feito em Portugal 🇵🇹 • 100% Privado
+      </div>
+      <div class="flex flex-wrap items-center gap-5 font-semibold">
+        <a href="#funcionalidades" class="hover:text-indigo-600 dark:hover:text-indigo-400">Funcionalidades</a>
+        <a href="#suporte" class="hover:text-indigo-600 dark:hover:text-indigo-400">Suporte</a>
+        <a href="#privacidade" class="hover:text-indigo-600 dark:hover:text-indigo-400">Privacidade</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast de confirmação -->
+  <div id="toastLanding" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    // =========================================================================
+    // TEMA CLARO / NOITE
+    // =========================================================================
+    function atualizarIconeTemaLanding() {
+      const escuro = document.documentElement.classList.contains('dark');
+      const icone = document.getElementById('iconeTemaLanding');
+      if (icone) icone.textContent = escuro ? '☀️' : '🌙';
+    }
+
+    function iniciarTemaLanding() {
+      try {
+        const salvo = localStorage.getItem('rendasimples_landing_theme');
+        if (salvo === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+      atualizarIconeTemaLanding();
+    }
+
+    function alternarTemaLanding() {
+      const escuro = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('rendasimples_landing_theme', escuro ? 'dark' : 'light');
+      } catch (e) {}
+      atualizarIconeTemaLanding();
+    }
+
+    // =========================================================================
+    // MOCKUP INTERATIVO DO iPHONE (4 SEPARADORES REAIS DA v1.8)
+    // =========================================================================
+    const VISTAS_MOCKUP = {
+      dashboard: `
+        <div class="grid grid-cols-2 gap-2">
+          <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 p-2.5">
+            <div class="text-[9px] font-extrabold uppercase text-slate-500 dark:text-slate-400">● Lucro Bruto</div>
+            <div class="text-base font-black text-emerald-600 dark:text-emerald-400 mt-0.5">+6.840 €</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400">Acumulado 2026</div>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-2.5">
+            <div class="text-[9px] font-extrabold uppercase text-slate-500 dark:text-slate-400">Rentabilidade</div>
+            <div class="text-base font-black text-emerald-600 dark:text-emerald-400 mt-0.5">94,2%</div>
+            <div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 mt-1.5 overflow-hidden">
+              <div class="h-full bg-emerald-500 rounded-full" style="width:94%;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-[9px] font-extrabold uppercase text-slate-500 dark:text-slate-400">● Taxa de Ocupação</div>
+              <div class="text-sm font-extrabold mt-0.5">4 de 5 <span class="text-[11px] font-semibold text-slate-500">pessoas</span></div>
+            </div>
+            <span class="text-base font-black text-emerald-600 dark:text-emerald-400">80%</span>
+          </div>
+          <div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 mt-2 overflow-hidden">
+            <div class="h-full bg-emerald-500 rounded-full" style="width:80%;"></div>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3">
+          <div class="text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400 mb-2">Evolução Mensal</div>
+          <div class="grid grid-cols-4 gap-2 items-end h-24 pt-2">
+            <div class="flex flex-col items-center justify-end h-full gap-1">
+              <div class="w-6 rounded-t-md bg-emerald-500/85" style="height:60%;"></div>
+              <span class="text-[10px] font-bold text-slate-400">Out</span>
+            </div>
+            <div class="flex flex-col items-center justify-end h-full gap-1">
+              <div class="w-6 rounded-t-md bg-emerald-500/90" style="height:72%;"></div>
+              <span class="text-[10px] font-bold text-slate-400">Nov</span>
+            </div>
+            <div class="flex flex-col items-center justify-end h-full gap-1 bg-indigo-50/80 dark:bg-indigo-950/60 rounded-xl py-1">
+              <div class="w-6 rounded-t-md bg-emerald-500" style="height:82%;"></div>
+              <span class="text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400">Dez</span>
+            </div>
+            <div class="flex flex-col items-center justify-end h-full gap-1">
+              <div class="text-[10px] text-slate-400 mb-2">—</div>
+              <span class="text-[10px] font-bold text-slate-400">Jan</span>
+            </div>
+          </div>
+        </div>
+      `,
+      mes: `
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3">
+          <div class="text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">1. Contas do Mês (Luz + Água + Net)</div>
+          <div class="flex items-center justify-between mt-1">
+            <span class="text-base font-black">154,90 €</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300">1,20 €/dia</span>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-extrabold">Inês</span>
+              <span class="ml-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300">🚪 Suite</span>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-white">✓ Pago</span>
+          </div>
+          <div class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">⏩ Renda coberta pelo adiantamento</div>
+          <div class="flex justify-between pt-1.5 border-t border-slate-100 dark:border-slate-800 text-xs font-extrabold">
+            <span>Total (Só Contas)</span>
+            <span class="text-indigo-600 dark:text-indigo-400">37,20 €</span>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-extrabold">Beatriz</span>
+              <span class="ml-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300">🚪 Varanda</span>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">Pendente</span>
+          </div>
+          <div class="text-[10px] text-slate-500 dark:text-slate-400">Renda 340 € • 7 dias visita (+2 extra)</div>
+          <div class="flex justify-between pt-1.5 border-t border-slate-100 dark:border-slate-800 text-xs font-extrabold">
+            <span>Total a Pagar</span>
+            <span class="text-indigo-600 dark:text-indigo-400">407,07 €</span>
+          </div>
+        </div>
+      `,
+      inquilinos: `
+        <div class="grid grid-cols-2 gap-2">
+          <div class="rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 p-2.5">
+            <div class="text-[9px] font-extrabold uppercase text-slate-500 dark:text-slate-400">Cauções Retidas</div>
+            <div class="text-sm font-black text-emerald-600 dark:text-emerald-400 mt-0.5">905,00 €</div>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-2.5">
+            <div class="text-[9px] font-extrabold uppercase text-slate-500 dark:text-slate-400">Adiantamentos</div>
+            <div class="text-sm font-black text-indigo-600 dark:text-indigo-400 mt-0.5">620,00 €</div>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold">Tiago</div>
+              <div class="flex flex-wrap gap-1 mt-1">
+                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300">🚪 Quarto 2</span>
+                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300">📅 Saída em 20d</span>
+              </div>
+            </div>
+            <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-white">✓ Caução</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-800 p-2">
+              <div class="text-slate-400 font-bold uppercase text-[8px]">Devolver</div>
+              <div class="font-extrabold text-amber-600 dark:text-amber-400">275,00 €</div>
+            </div>
+            <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/60 p-2">
+              <div class="text-slate-400 font-bold uppercase text-[8px]">Adiantamento</div>
+              <div class="font-extrabold text-emerald-600 dark:text-emerald-400">2 meses ✓</div>
+            </div>
+          </div>
+          <div class="text-[10px] text-rose-600 dark:text-rose-400 font-semibold">• Desconto candeeiro: −25,00 €</div>
+        </div>
+      `,
+      whatsapp: `
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">Resumo • Beatriz (Editável)</span>
+            <span class="w-2 h-2 rounded-full bg-green-500"></span>
+          </div>
+          <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 p-2.5 text-[11px] leading-relaxed whitespace-pre-line text-slate-800 dark:text-slate-100">Olá Beatriz! Segue o resumo de *Dezembro 2026*:
+
+• Renda base: 340,00 €
+• Visitas: 7 dias (5 grátis + 2 extra)
+• Extra renda: 21,94 €
+• Luz + Água + Net: 45,13 €
+
+💶 *Total a pagar: 407,07 €*</div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <div class="text-center py-1.5 rounded-xl bg-green-600 text-white text-[10px] font-bold">Abrir WhatsApp</div>
+            <div class="text-center py-1.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[10px] font-bold">Copiar Texto</div>
+          </div>
+        </div>
+      `
+    };
+
+    function mudarTabMockup(tab) {
+      const tabs = ['dashboard', 'mes', 'inquilinos', 'whatsapp'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('ptab-' + t);
+        if (!btn) return;
+        if (t === tab) {
+          btn.className = 'flex flex-col items-center gap-0.5 py-1 rounded-lg text-[10px] font-bold text-indigo-600 dark:text-indigo-400 transition-colors';
+        } else {
+          btn.className = 'flex flex-col items-center gap-0.5 py-1 rounded-lg text-[10px] font-bold text-slate-400 dark:text-slate-500 transition-colors';
+        }
+      });
+      const screen = document.getElementById('phoneScreen');
+      if (screen) screen.innerHTML = VISTAS_MOCKUP[tab] || VISTAS_MOCKUP.dashboard;
+    }
+
+    // =========================================================================
+    // SIMULADOR INTERATIVO DE CÁLCULO
+    // =========================================================================
+    function formatarEuroPT(v) {
+      return v.toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    }
+
+    function atualizarSimulador() {
+      try {
+        const faturas = parseFloat(document.getElementById('simFaturas').value) || 150;
+        const numInq = parseInt(document.getElementById('simInq').value, 10) || 3;
+        const visitas = parseInt(document.getElementById('simVisitas').value, 10) || 0;
+        const usarAdiantamento = Boolean(document.getElementById('simAdiantamento').checked);
+
+        document.getElementById('simValFaturas').textContent = faturas + ' €';
+        document.getElementById('simValInq').textContent = numInq + ' pessoas';
+        document.getElementById('simValVisitas').textContent = visitas + (visitas === 1 ? ' noite' : ' noites');
+
+        const rendaBase = 300;
+        const diasPessoaTotal = (numInq * 30) + visitas;
+        const quotaContas = faturas * ((30 + visitas) / diasPessoaTotal);
+        const diasExtra = Math.max(0, visitas - 5);
+        const extraRenda = diasExtra * (rendaBase / 30);
+        const rendaCobrar = usarAdiantamento ? 0 : rendaBase;
+        const total = rendaCobrar + extraRenda + quotaContas;
+
+        document.getElementById('simAdiantRow').classList.toggle('hidden', !usarAdiantamento);
+        document.getElementById('simExtraLabel').textContent = diasExtra > 0
+          ? 'Extra dormidas (+' + diasExtra + (diasExtra === 1 ? ' noite)' : ' noites)')
+          : 'Extra dormidas (dentro das 5 noites grátis)';
+        document.getElementById('simExtraVal').textContent = formatarEuroPT(extraRenda);
+        document.getElementById('simContasVal').textContent = formatarEuroPT(quotaContas);
+        document.getElementById('simTotalLabel').textContent = usarAdiantamento
+          ? (extraRenda > 0 ? 'Total a Pagar (Extra + Contas)' : 'Total a Pagar (Só Contas)')
+          : 'Total a Pagar';
+        document.getElementById('simTotalVal').textContent = formatarEuroPT(total);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // COPIAR EMAIL DE SUPORTE + TOAST (SEM alert())
+    // =========================================================================
+    let toastTimer = null;
+
+    function mostrarToastLanding(msg) {
+      const el = document.getElementById('toastLanding');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function copiarEmailSuporte() {
+      const email = 'rendasimplesapp@gmail.com';
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, email.length);
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        mostrarToastLanding('Email de suporte copiado!');
+      } catch (e) {
+        mostrarToastLanding('Email: ' + email);
+      }
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      iniciarTemaLanding();
+      mudarTabMockup('dashboard');
+      atualizarSimulador();
+    });
+  </script>
+</body>
+</html>
