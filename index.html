@@ -596,7 +596,7 @@
             </p>
             <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
               <li>• <strong>Armazenamento 100% local:</strong> todas as casas, inquilinos, faturas, cauções e históricos ficam guardados exclusivamente na memória do teu dispositivo.</li>
-              <li>• <strong>Sem recolha dos teus dados:</strong> não recolhemos, analisamos, vendemos nem enviamos para servidores os dados que escreves na app. Só a subscrição Pro, se a tiveres, é gerida através do RevenueCat e da Apple.</li>
+              <li>• <strong>Sem recolha dos teus dados:</strong> não recolhemos, analisamos, vendemos nem enviamos para servidores os dados que escreves na app. Só a subscrição Pro, se a tiveres, é gerida através do RevenueCat e da loja onde instalaste a app (App Store da Apple ou Google Play).</li>
               <li>• <strong>Controlo total:</strong> podes exportar os teus dados (JSON/CSV) ou repor tudo a zero a qualquer momento dentro da app.</li>
             </ul>
           </div>
@@ -649,7 +649,7 @@
         </div>
         <div>
           <h4 class="font-bold text-slate-900 dark:text-white mb-1">3. Compras e Subscrição</h4>
-          <p>Para gerir a subscrição Pro usamos o serviço <strong>RevenueCat</strong>, que trabalha com a App Store da Apple. Quando abres a app ou fazes uma compra, são tratados um identificador anónimo gerado para a instalação e o estado das tuas compras, para saber se o plano Pro está ativo. Não recebemos o teu nome, email nem dados de pagamento: o pagamento é feito pela Apple. Estes dados não são usados para publicidade nem para te rastrear. Mais informação em <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">revenuecat.com/privacy</a>.</p>
+          <p>Para gerir a subscrição Pro usamos o serviço <strong>RevenueCat</strong>, que trabalha com a App Store da Apple (iPhone) e com a Google Play (Android). Quando abres a app ou fazes uma compra, são tratados um identificador anónimo gerado para a instalação e o estado das tuas compras, para saber se o plano Pro está ativo. Não recebemos o teu nome, email nem dados de pagamento: o pagamento é feito pela Apple ou pela Google, consoante o teu telemóvel. Estes dados não são usados para publicidade nem para te rastrear. Mais informação em <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">revenuecat.com/privacy</a>.</p>
         </div>
         <div>
           <h4 class="font-bold text-slate-900 dark:text-white mb-1">4. Integração com WhatsApp e Exportações</h4>
@@ -657,7 +657,7 @@
         </div>
         <div>
           <h4 class="font-bold text-slate-900 dark:text-white mb-1">5. Notificações Locais</h4>
-          <p>Se ativares os lembretes mensais na aplicação, as notificações são agendadas apenas localmente no teu iPhone, sem recurso a servidores externos.</p>
+          <p>Se ativares os lembretes mensais na aplicação, as notificações são agendadas apenas localmente no teu telemóvel (iPhone ou Android), sem recurso a servidores externos.</p>
         </div>
         <div>
           <h4 class="font-bold text-slate-900 dark:text-white mb-1">6. Controlo Total e Eliminação</h4>
@@ -996,6 +996,13 @@ Obrigado.</div>
       mudarTabMockup('dashboard');
       atualizarSimulador();
     });
+  
+    // Link direto para a política completa (usado na App Store e na Google Play): ...#politica-privacidade
+    (function () {
+      function abrirSeHash() { if (location.hash === '#politica-privacidade') { try { abrirModalPrivacidade(); } catch (e) {} } }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', abrirSeHash); else abrirSeHash();
+      window.addEventListener('hashchange', abrirSeHash);
+    })();
   </script>
 </body>
 </html>
